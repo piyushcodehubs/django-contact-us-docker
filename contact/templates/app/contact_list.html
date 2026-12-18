@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    <title>Contact Details</title>
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/contact_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="contact-page">
+
+    <div class="page-header">
+        <h1>Contact Messages</h1>
+        <p>Manage your received messages here.</p>
+    </div>
+
+    <div class="contact-list">
+
+        {% for item in data %}
+
+        <div class="contact-card">
+
+            <div class="card-header">
+                <h2>{{ item.name }}</h2>
+                <span>Contact #{{ item.id }}</span>
+            </div>
+
+            <div class="card-body">
+
+                <div class="detail">
+                    <strong>Email:</strong>
+                    <p>{{ item.email }}</p>
+                </div>
+
+                <div class="detail">
+                    <strong>Subject:</strong>
+                    <p>{{ item.subject }}</p>
+                </div>
+
+                <div class="detail">
+                    <strong>Message:</strong>
+                    <p>{{ item.message }}</p>
+                </div>
+
+            </div>
+
+            <div class="card-actions">
+
+                <!-- Edit Button -->
+                <button type="button"
+                        class="edit-btn"
+                        data-modal-target="edit-modal-{{ item.id }}">
+                    Edit
+                </button>
+
+                <!-- Delete Button -->
+                <form method="POST"
+                    action="{% url 'contact_delete' item.id %}"
+                    onsubmit="return confirm('Are you sure you want to delete this contact?')">
+                    {% csrf_token %}
+                    <button type="submit" class="delete-btn">
+                        Delete
+                    </button>
+                </form>
+
+            </div>
+
+            <!-- Edit Modal -->
+            <div class="modal" id="edit-modal-{{ item.id }}">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h2>Edit Contact</h2>
+
+                        <button type="button"
+                                class="close-btn"
+                                data-modal-close>
+                            &times;
+                        </button>
+                    </div>
+
+                    <form method="POST"
+                          action="{% url 'contact_edit' item.id %}">
+
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text"
+                                   name="name"
+                                   value="{{ item.name }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email"
+                                   name="email"
+                                   value="{{ item.email }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text"
+                                   name="subject"
+                                   value="{{ item.subject }}"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="message"
+                                      rows="5"
+                                      required>{{ item.message }}</textarea>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button"
+                                    class="cancel-btn"
+                                    data-modal-close>
+                                Cancel
+                            </button>
+
+                            <button type="submit"
+                                    class="update-btn">
+                                Update Contact
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-message">
+            <h2>No Messages Yet!</h2>
+            <p>Your contact messages will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+    // Open Modal
+    document.querySelectorAll('[data-modal-target]').forEach(button => {
+        button.addEventListener('click', () => {
+            const modalId = button.dataset.modalTarget;
+            const modal = document.getElementById(modalId);
+
+            modal.style.display = 'flex';
+        });
+    });
+
+    // Close Modal
+    document.querySelectorAll('[data-modal-close]').forEach(button => {
+        button.addEventListener('click', () => {
+            button.closest('.modal').style.display = 'none';
+        });
+    });
+
+    // Close Modal by clicking outside
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', event => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    });
+
+    // Close Modal with Escape key
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+    });
+</script>
+
+{% endblock %}

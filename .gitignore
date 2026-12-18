@@ -1,0 +1,10 @@
+.env/
+__pycache__
+*.pyc
+venv/
+.mypy_cache/
+.git/
+myproject/
+.vscode/
+vscode/
+.db.sqllite3/

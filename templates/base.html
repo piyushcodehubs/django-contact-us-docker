@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<head>
+  {% block title %}
+    <title>Contact</title>
+  {% endblock  %}
+  <link rel="stylesheet" href="{% static 'css/base.css'%}">
+
+  {% block extra_css %}
+  {% endblock %}
+</head>
+<body>
+  <nav class="nav_bar">
+  <div class="nav_list">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="{% url 'contact_list' %}">contact list</a></li>
+      <li><a href="{% url 'home' %}">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+  {% block content %}
+  {% endblock%}
+
+  <footer>
+    <div class="footer">
+      <h1>All rights regerved @2026 </h1>
+    </div>
+
+  </footer>
+
+</body>
+</html>
