@@ -1,10 +1,22 @@
-.env/
-__pycache__
-*.pyc
+# Environment variables
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
 venv/
-.mypy_cache/
-.git/
-myproject/
+.venv/
+
+# Django
+*.sqlite3
+db.sqlite3
+
+# IDE
 .vscode/
-vscode/
-.db.sqllite3/
+
+# Git
+.git/
+
+# MyPy
+.mypy_cache/
