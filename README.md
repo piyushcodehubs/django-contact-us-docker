@@ -171,6 +171,4 @@ Running automated tests inside Docker containers.
 👨‍💻 Author
 Piyush kumar
 https://github.com/piyushcodehubs
-Your Name
 
-GitHub: https://github.com/YOUR_USERNAME
