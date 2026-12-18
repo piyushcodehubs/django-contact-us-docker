@@ -71,7 +71,7 @@ Important: Never commit your .env file or production credentials to GitHub.
 🐳 Run with Docker Compose
 1. Clone the repository
 bash
-git clone https://github.com/YOUR_USERNAME/django-contact-us-docker.git
+git clone https://github.com/piyushcodehubs/django-contact-us-docker.git
 
 2. Navigate to the project
 bash
